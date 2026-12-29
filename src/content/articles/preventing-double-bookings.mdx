@@ -1,0 +1,60 @@
+---
+title: Preventing double bookings with a database constraint
+description: Why checking availability before inserting a booking is not enough, and how an exclusion constraint closes the gap.
+date: "2026-12-29"
+tags: [Booking, PostgreSQL, Concurrency]
+draft: true
+---
+
+Most booking code starts with two steps: check that the slot is free, then insert the booking. It passes every test run by one person at a time. It fails when two requests arrive together.
+
+## Why the check is not enough
+
+Both requests run the check before either has written anything. Both see a free slot, and both insert.
+
+```ts
+const taken = await db.booking.exists({ resourceId, startsAt });
+if (taken) throw new SlotTakenError();
+await db.booking.insert({ resourceId, startsAt, customerId });
+```
+
+A shorter gap makes the failure rarer. It does not remove it.
+
+## Let the database decide
+
+PostgreSQL can refuse overlapping ranges for the same resource. The rule holds for every code path, including scripts and future services.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+ALTER TABLE booking
+  ADD CONSTRAINT booking_no_overlap
+  EXCLUDE USING gist (
+    resource_id WITH =,
+    tstzrange(starts_at, ends_at) WITH &&
+  )
+  WHERE (status <> 'cancelled');
+```
+
+`tstzrange` includes the start and excludes the end by default, so a booking that ends at 11:00 does not conflict with one that starts at 11:00.
+
+### Handle the refusal
+
+The losing request receives error `23P01`, an exclusion violation. Catch that code and offer another time. Other errors should still surface as errors.
+
+```ts
+try {
+  await insertBooking(request);
+} catch (error) {
+  if (isPostgresError(error, "23P01")) {
+    return { status: "slot-taken", alternatives: await findAlternatives(request) };
+  }
+  throw error;
+}
+```
+
+## Keep the availability check
+
+The check still matters for the interface, because people should not see slots that are already gone. Treat it as a hint and the constraint as the decision.
+
+<Diagram design="pos-booking-system" />

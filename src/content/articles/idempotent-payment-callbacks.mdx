@@ -1,0 +1,38 @@
+---
+title: Handling the same payment callback twice
+description: Payment gateways retry their callbacks. A unique event record keeps a retry from changing an order again.
+date: "2026-12-28"
+tags: [Payments, PostgreSQL, Reliability]
+draft: true
+---
+
+A payment gateway sends a callback, waits, and hears nothing because of a network fault. It sends the callback again. If the first one did arrive, the application now sees the same payment twice.
+
+## Record the event first
+
+Give each gateway event a unique row, and write it in the same transaction as the change it causes.
+
+```sql
+CREATE TABLE payment_event (
+  provider text NOT NULL,
+  event_id text NOT NULL,
+  received_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (provider, event_id)
+);
+```
+
+```sql
+INSERT INTO payment_event (provider, event_id)
+VALUES ($1, $2)
+ON CONFLICT DO NOTHING;
+```
+
+If no row was inserted, the event has already been handled. Return success and stop.
+
+## Use one transaction
+
+Recording the event and updating the order must succeed or fail together. If they are separate, a crash between them loses the payment: the retry finds the event recorded and skips the update.
+
+## Verify before trusting
+
+Check the gateway's signature before reading the body. Then compare the amount and currency with the order, because a genuine callback can still refer to the wrong one.

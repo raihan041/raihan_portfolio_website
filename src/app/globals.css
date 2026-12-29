@@ -1,0 +1,249 @@
+@layer theme, base, xyflow, components, utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme colours. Change them here; every component reads these variables. */
+:root {
+  color-scheme: light;
+  --background: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #e8edf5;
+  --border: #d2dbe7;
+  --border-strong: #7488a3;
+  --foreground: #0b1120;
+  --muted-foreground: #4a5870;
+  --primary: #2563eb;
+  --primary-solid: #1d4ed8;
+  --primary-text: #1d4ed8;
+  --accent: #0d9488;
+  --accent-text: #0f766e;
+  --danger: #dc2626;
+  --danger-text: #b42318;
+  --ring: #1d4ed8;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #1e293b;
+  --border: #26344d;
+  --border-strong: #64789a;
+  --foreground: #f8fafc;
+  --muted-foreground: #a5b3c8;
+  --primary: #3b82f6;
+  --primary-solid: #2563eb;
+  --primary-text: #82b4ff;
+  --accent: #14b8a6;
+  --accent-text: #2dd4bf;
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+  --ring: #82b4ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-text: var(--primary-text);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --text-display: clamp(2.25rem, 1.4rem + 3.5vw, 4.5rem);
+  --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-heading: clamp(1.625rem, 1.35rem + 1.15vw, 2.375rem);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button:not(:disabled),
+  [role="option"] {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility text-link {
+  color: var(--primary-text);
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* React Flow's credit link, brought up to readable contrast. */
+@layer utilities {
+  .react-flow__attribution {
+    background: var(--surface);
+  }
+  .react-flow__attribution a {
+    color: var(--muted-foreground);
+  }
+}
+
+/* Article body */
+@layer components {
+  .prose-article {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    & > * + * {
+      margin-top: 1.25rem;
+    }
+    & h2 {
+      margin-top: 3rem;
+      font-size: 1.625rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    & h3 {
+      margin-top: 2.25rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    & p a,
+    & li a {
+      color: var(--primary-text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    & ul,
+    & ol {
+      padding-left: 1.25rem;
+      list-style: disc;
+    }
+    & ol {
+      list-style: decimal;
+    }
+    & blockquote {
+      border-left: 1px solid var(--border-strong);
+      padding-left: 1.25rem;
+      color: var(--muted-foreground);
+    }
+    & :not(pre) > code {
+      border-radius: 4px;
+      background: var(--surface-2);
+      padding: 0.15em 0.35em;
+      font-family: var(--font-geist-mono), ui-monospace, monospace;
+      font-size: 0.875em;
+    }
+    & pre {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-geist-mono), ui-monospace, monospace;
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+    & table {
+      display: block;
+      overflow-x: auto;
+    }
+    & th,
+    & td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+  }
+  code[data-theme] span {
+    color: var(--shiki-light);
+  }
+  .dark code[data-theme] span {
+    color: var(--shiki-dark);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@theme {
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-rise-in: rise-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@page {
+  margin: 10mm 12mm;
+}
+@media print {
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --border: #cbd5e1;
+    --foreground: #0b1120;
+    --muted-foreground: #334155;
+    --primary-text: #1d4ed8;
+    --accent-text: #0f766e;
+  }
+}

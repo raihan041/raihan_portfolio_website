@@ -2,7 +2,7 @@
 
 Newest first.
 
-- **2026-12-30: `reference/` is not in Git.** The GitHub repository is public and the CV source contains a phone number. The folder exists only on Soud's computer.
+- **2026-12-30: `reference/` is in the public repository.** Soud approved this, including the phone number in the CV files. The phone number still stays off the web pages.
 - **2026-12-30: The search button is hidden for now.** Soud asked for this. Set `search: true` in `src/content/site.ts` to bring it back; its browser test is skipped until then.
 - **2026-12-30: The contact form opens an email draft.** The site has no server, so the form builds a `mailto:` link and stores nothing.
 - **2026-12-30: Technology lists follow Soud, not the live sites.** Soud confirmed ASP.NET MVC for house loan, ASP.NET Core for A-Challan, the Funlab list (Next.js and React, not Angular) and the Designed.org list, even where a live site now shows something else. The iBAS++ list and the Angular and Bootstrap tags on A-Challan were read from the public sites and are unconfirmed. The payroll, armed forces and pension modules use the iBAS++ list, and the POS list follows Werribee. Do not guess the rest.

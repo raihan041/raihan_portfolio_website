@@ -13,9 +13,6 @@ next-env.d.ts
 .claude/settings.local.json
 CLAUDE.local.md
 
-# Private: CV source files with a phone number
-reference/
-
 # Hosting
 .vercel/
 

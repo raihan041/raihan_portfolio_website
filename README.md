@@ -96,7 +96,7 @@ Both are optional. See `.env.example`.
 | ------------------------------------------------ | ------------------------------------------------------------------------------ |
 | Name, headline, summary, email, links, education | `src/content/profile.ts`                                                       |
 | Profile photograph                               | Save it as `public/images/profile/profile.jpg` (also `.png`, `.webp`, `.avif`) |
-| Resume                                           | Edit `reference/resume.html`, then run `npm run resume` (see below)            |
+| Resume                                           | Edit `reference/resume.html`, then run `npm run resume`                        |
 | Projects, summaries and contributions            | One file per project in `src/content/projects/`, listed in its `index.ts`      |
 | Screenshots                                      | Copy files into `public/images/projects/[project-slug]/`                       |
 | Architecture diagrams                            | One file per design in `src/content/architecture/`, listed in its `index.ts`   |
@@ -110,8 +110,6 @@ Both are optional. See `.env.example`.
 | Technical skills                                 | `src/content/skills.ts`                                                        |
 | Thesis poster                                    | Save it as `public/images/research/iris-recognition/poster.jpg`                |
 | SEO defaults, starting theme, sections on or off | `src/content/site.ts`                                                          |
-
-The `reference/` folder holds the CV source and is not in this repository, because it contains private contact details. Keep your own backup of it. Without it, replace the PDF in `public/resume/` instead.
 
 Restart the build after adding images. The site finds them at build time.
 

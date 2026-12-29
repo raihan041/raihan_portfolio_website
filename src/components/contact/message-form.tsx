@@ -28,7 +28,7 @@ export function MessageForm({ email, topics }: { email: string; topics: string[]
           {topics.map((item) => (
             <label
               key={item}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong px-4 transition-colors hover:bg-surface-2 has-checked:border-primary-solid has-checked:bg-primary-solid has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong px-4 transition-colors hover:bg-surface-2 has-checked:border-primary-text has-checked:bg-surface-2 has-checked:font-medium has-checked:text-primary-text has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
             >
               <input
                 type="radio"

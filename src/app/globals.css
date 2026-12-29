@@ -21,6 +21,7 @@
   --danger: #dc2626;
   --danger-text: #b42318;
   --ring: #1d4ed8;
+  --logo-tile: #0b1120;
 }
 
 .dark {
@@ -40,6 +41,7 @@
   --danger: #ef4444;
   --danger-text: #fca5a5;
   --ring: #82b4ff;
+  --logo-tile: #1e293b;
 }
 
 @theme inline {
@@ -58,6 +60,7 @@
   --color-danger: var(--danger);
   --color-danger-text: var(--danger-text);
   --color-ring: var(--ring);
+  --color-logo-tile: var(--logo-tile);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --text-display: clamp(2.25rem, 1.4rem + 3.5vw, 4.5rem);
   --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);

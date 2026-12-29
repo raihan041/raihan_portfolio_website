@@ -31,21 +31,19 @@ export default function ContactPage() {
       <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
       <div className="container-page pt-8 sm:pt-14">
         <div className="grid overflow-hidden rounded-2xl border bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className="flex flex-col justify-between gap-12 bg-primary-solid p-6 text-white [--ring:white] sm:p-10 xl:p-12">
+          <div className="flex flex-col justify-between gap-12 border-b bg-surface-2 p-6 sm:p-10 lg:border-r lg:border-b-0 xl:p-12">
             <div>
               <h1 className="text-title leading-[1.05] font-semibold">{contact.title}</h1>
-              <p className="mt-5 max-w-md text-lg leading-relaxed">{contact.intro}</p>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+                {contact.intro}
+              </p>
             </div>
             <div>
               <div className="flex items-center gap-4">
-                <Portrait
-                  priority
-                  sizes="80px"
-                  className="size-20 shrink-0 border-2 border-white"
-                />
+                <Portrait priority sizes="80px" className="size-20 shrink-0" />
                 <div>
                   <p className="text-lg font-semibold">{profile.name}</p>
-                  <p className="mt-1 flex items-start gap-1.5">
+                  <p className="mt-1 flex items-start gap-1.5 text-muted-foreground">
                     <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0" />
                     {profile.location} ({contact.timeZone})
                   </p>
@@ -53,12 +51,12 @@ export default function ContactPage() {
               </div>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-7 inline-flex min-h-11 items-center text-lg font-semibold break-all underline-offset-4 hover:underline sm:text-2xl"
+                className="mt-7 inline-flex min-h-11 items-center text-lg font-semibold break-all text-primary-text underline-offset-4 hover:underline sm:text-2xl"
               >
                 {profile.email}
               </a>
               <div className="mt-3">
-                <CopyEmail email={profile.email} className="border-white hover:bg-white/15" />
+                <CopyEmail email={profile.email} className="bg-surface hover:bg-background" />
               </div>
             </div>
           </div>

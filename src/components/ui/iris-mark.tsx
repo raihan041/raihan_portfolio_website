@@ -1,6 +1,6 @@
 /**
- * Concentric coded rings, after the iris codes in Soud's thesis. Serves as the
- * site mark and as the portrait until a photograph is added.
+ * Concentric coded rings, after the iris codes in Soud's thesis. Stands in for
+ * the portrait when there is no photograph.
  */
 const bit = (ring: number, index: number) => {
   const value = Math.sin(ring * 127.1 + index * 311.7) * 43758.5453;
@@ -47,30 +47,6 @@ export function IrisPortrait({ initials, className }: { initials: string; classN
       >
         {initials}
       </text>
-    </svg>
-  );
-}
-
-export function SiteMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
-      <circle
-        cx="16"
-        cy="16"
-        r="13"
-        strokeWidth="3.5"
-        strokeDasharray="17 4 9 4 24 4 15 4.7"
-        className="stroke-primary"
-      />
-      <circle
-        cx="16"
-        cy="16"
-        r="7.25"
-        strokeWidth="3.5"
-        strokeDasharray="12 4 20 9.5"
-        className="stroke-accent"
-      />
-      <circle cx="16" cy="16" r="2.25" className="fill-foreground" />
     </svg>
   );
 }

@@ -21,6 +21,7 @@
 
 ## Done
 
+- [x] 2026-12-30: New logo, favicon and home screen icon; softer contact page; CV without GitHub and LeetCode.
 - [x] 2026-12-30: Contact page redesigned with a message form.
 - [x] 2026-12-30: Technologies corrected for house loan, A-Challan, Funlab and Designed.org.
 - [x] 2026-12-30: Job Machine moved under Astha IT; agentic coding added to LSSC and the photography platform.

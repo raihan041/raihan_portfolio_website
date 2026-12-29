@@ -4,7 +4,7 @@ import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { NavLinks } from "@/components/navigation/nav-links";
 import { ThemeSwitcher } from "@/components/navigation/theme-switcher";
 import { buttonVariants } from "@/components/ui/button";
-import { SiteMark } from "@/components/ui/iris-mark";
+import { SiteMark } from "@/components/ui/site-mark";
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/site";
 import { getNavigation, isLive } from "@/lib/content";
@@ -20,7 +20,7 @@ export function Header() {
           aria-label={`${profile.name}, home`}
           className="mr-auto flex h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap"
         >
-          <SiteMark className="size-7" />
+          <SiteMark className="size-8" />
           {profile.name}
         </Link>
         <nav aria-label="Main" className="hidden lg:block">

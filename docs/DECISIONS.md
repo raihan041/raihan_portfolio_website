@@ -2,6 +2,8 @@
 
 Newest first.
 
+- **2026-12-30: New logo.** An S made from two code chevrons, drawn for this site. The shape is in `src/lib/logo.ts`; `icon.svg`, `apple-icon.png` and `favicon.ico` in `src/app/` are copies, so change them together.
+- **2026-12-30: The contact panel uses a soft neutral background.** Soud found solid blue too strong but liked the layout. The CV lists LinkedIn only, without GitHub or LeetCode, also at Soud's request.
 - **2026-12-30: `reference/` is in the public repository.** Soud approved this, including the phone number in the CV files. The phone number still stays off the web pages.
 - **2026-12-30: The search button is hidden for now.** Soud asked for this. Set `search: true` in `src/content/site.ts` to bring it back; its browser test is skipped until then.
 - **2026-12-30: The contact form opens an email draft.** The site has no server, so the form builds a `mailto:` link and stores nothing.

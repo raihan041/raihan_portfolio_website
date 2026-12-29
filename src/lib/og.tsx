@@ -1,6 +1,7 @@
 import "server-only";
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
+import { logo } from "@/lib/logo";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -19,19 +20,11 @@ export function renderOgImage(title: string, detail: string) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 32 }}>
-        <div
-          style={{
-            display: "flex",
-            width: 48,
-            height: 48,
-            borderRadius: 48,
-            border: "10px solid #3b82f6",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div style={{ width: 14, height: 14, borderRadius: 14, background: "#14b8a6" }} />
-        </div>
+        <svg width="64" height="64" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="7.5" fill="#1e293b" />
+          <path d={logo.top} stroke={logo.topColor} strokeWidth={logo.strokeWidth} />
+          <path d={logo.bottom} stroke={logo.bottomColor} strokeWidth={logo.strokeWidth} />
+        </svg>
         {profile.name}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

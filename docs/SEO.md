@@ -118,7 +118,7 @@ Do not change `updated` without a real edit. Google ignores the dates of sites t
 - **Only production is indexed.** Vercel previews and builds with drafts send `noindex`. `robots.txt` still allows them, because a crawler must load a page to see `noindex`.
 - **The production vercel.app address redirects** to the main domain.
 - **The sitemap lists public pages only.** Drafts and switched-off sections are left out. Pages without a known date have no `lastModified`.
-- **Structured data repeats only what the pages say.** Projects are described as articles written by Soud, not as software Soud owns. The Java course certificate is left out because it has not been checked.
+- **Structured data repeats only what the pages say.** Projects are described as articles written by Soud, not as software Soud owns. Course certificates are left out because they are not professional certifications.
 
 ## Lighthouse results
 

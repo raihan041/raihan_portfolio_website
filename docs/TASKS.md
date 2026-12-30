@@ -9,6 +9,7 @@
 - [ ] Dates for Astha IT, Relisource and Designed.org, and the start date for iBAS++.
 - [ ] Confirm that client websites may be shown as project images.
 
+- [ ] Completion date of the Ostad course, for `awardDate`, and a verification link if there is one.
 - [ ] Scan of the Java Spring Boot certificate. Save it in `public/images/certifications/` and set `certificateFile`.
 
 - [ ] Full name of DSPF. No public source was found, so the site calls it "the provident fund for the armed forces".
@@ -21,7 +22,8 @@
 
 ## Done
 
-- [x] 2026-12-30: Portfolio address added to the CV; company and project names are links.
+- [x] 2026-12-30: Ostad certificate added to the site; certifications removed from the CV.
+- [x] 2026-12-30: Portfolio address added to the CV; employer names are links, projects have none.
 - [x] 2026-12-30: Search engine optimisation: metadata, structured data, sitemap, share images, tests and [SEO.md](SEO.md).
 - [x] 2026-12-30: New logo, favicon and home screen icon; softer contact page; CV without GitHub and LeetCode.
 - [x] 2026-12-30: Contact page redesigned with a message form.

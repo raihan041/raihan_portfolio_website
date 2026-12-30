@@ -5,6 +5,7 @@ export const pension: Project = {
   title: "Government Provident Fund and Pension Workflows",
   shortDescription: "GPF, DSPF and pension calculation and disbursement within iBAS++.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 70,
   category: ["Government and FinTech", "Enterprise Software"],

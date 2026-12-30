@@ -11,9 +11,9 @@ import { describePeriod } from "@/lib/dates";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Recruiter overview",
+  title: "Recruiter overview and resume",
   description:
-    "A one-page overview of Soud Al Raihan: experience, skills, projects, education and contact details.",
+    "One-page overview of Soud Al Raihan for recruiters: skills, career, key projects and education, with a resume to download or print.",
   path: "/recruiter",
 });
 

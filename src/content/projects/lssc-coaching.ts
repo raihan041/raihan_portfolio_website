@@ -6,6 +6,7 @@ export const lssc: Project = {
   shortDescription:
     "A four-page website for a Melbourne strength and conditioning coach, built to turn visitors into enquiries.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 95,
   category: ["Websites"],

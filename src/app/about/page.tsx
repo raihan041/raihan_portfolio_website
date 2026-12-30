@@ -5,12 +5,13 @@ import { ArrowLink, SectionHeading } from "@/components/ui/section";
 import { leadership } from "@/content/expertise";
 import { profile } from "@/content/profile";
 import { isLive } from "@/lib/content";
-import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { profilePageSchema } from "@/lib/schema";
+import { BreadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About: full-stack engineer, BUET graduate",
   description:
-    "Background of Soud Al Raihan: public finance, booking and payment systems, BUET education and technical leadership.",
+    "About Soud Al Raihan, a full-stack software engineer and technical lead in Dhaka: career background, how I lead teams, and computer science at BUET.",
   path: "/about",
 });
 
@@ -18,11 +19,15 @@ export default function AboutPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "About", path: "/about" }]} />
+      <JsonLd data={profilePageSchema("/about")} />
       <section className="container-page grid gap-x-16 gap-y-10 pt-14 sm:pt-20 lg:grid-cols-[1fr_22rem]">
         <div>
           <h1 className="max-w-3xl text-title leading-[1.05] font-semibold">
-            Complicated rules, expensive mistakes
+            About {profile.name}
           </h1>
+          <p className="mt-3 text-xl text-primary-text sm:text-2xl">
+            Complicated rules, expensive mistakes
+          </p>
           <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed">
             {profile.about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

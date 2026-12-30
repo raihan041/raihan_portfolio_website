@@ -6,9 +6,9 @@ import { getDesigns, isEnabled } from "@/lib/content";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "System architecture",
+  title: "Software architecture designs",
   description:
-    "Interactive designs for booking, media, multi-tenant SaaS, cloud deployment, authentication and secure uploads.",
+    "Interactive architecture diagrams by Soud Al Raihan for booking, media, multi-tenant SaaS, cloud deployment, authentication and secure file uploads.",
   path: "/architecture",
 });
 

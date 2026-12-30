@@ -6,6 +6,7 @@ export const posBooking: Project = {
   shortDescription:
     "Booking and point of sale on one availability model, built so the same slot cannot be sold twice.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: true,
   order: 10,
   category: ["Booking and Reservation", "SaaS", "E-commerce and Payments"],

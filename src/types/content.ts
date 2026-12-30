@@ -90,6 +90,8 @@ export interface Project {
   title: string;
   shortDescription: string;
   visibility: Visibility;
+  /** Day the page text last changed in a way readers would notice, e.g. "2026-12-30". Used in the sitemap. */
+  updated?: string;
   featured: boolean;
   /** Lower numbers are listed first. */
   order: number;
@@ -241,7 +243,11 @@ export interface Certification {
 export interface ResearchEntry {
   slug: string;
   title: string;
+  /** Shorter title for browser tabs and search results. */
+  seoTitle?: string;
   visibility: Visibility;
+  /** Day the page text last changed in a way readers would notice, e.g. "2026-12-30". Used in the sitemap. */
+  updated?: string;
   area: string;
   /** e.g. "Undergraduate thesis", "Preprint", "Published". */
   publicationStatus: string;

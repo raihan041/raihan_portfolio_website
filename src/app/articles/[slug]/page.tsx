@@ -16,6 +16,7 @@ import { getDesign, isEnabled } from "@/lib/content";
 import { formatDay } from "@/lib/dates";
 import { siteUrl } from "@/lib/env";
 import { BreadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
+import { author } from "@/lib/schema";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -28,7 +29,12 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
     title: article.title,
     description: article.description,
     path: `/articles/${article.slug}`,
-    article: { publishedTime: article.date, modifiedTime: article.updated, tags: article.tags },
+    article: {
+      publishedTime: article.date,
+      modifiedTime: article.updated,
+      authors: [siteUrl],
+      tags: article.tags,
+    },
     ownImage: true,
   });
 }
@@ -57,7 +63,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
       ],
     ],
   });
-  const author = article.author ?? profile.name;
+  const byline = article.author ?? profile.name;
   const related = getRelatedArticles(article);
 
   return (
@@ -75,7 +81,11 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
           description: article.description,
           datePublished: article.date,
           dateModified: article.updated ?? article.date,
-          author: { "@type": "Person", name: author, url: siteUrl },
+          author: byline === profile.name ? author : { "@type": "Person", name: byline },
+          publisher: author,
+          image: `${siteUrl}/articles/${article.slug}/opengraph-image`,
+          keywords: article.tags.join(", "),
+          inLanguage: "en",
           mainEntityOfPage: `${siteUrl}/articles/${article.slug}`,
         }}
       />
@@ -90,7 +100,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
         <h1 className="mt-4 text-title leading-[1.05] font-semibold">{article.title}</h1>
         <p className="mt-5 text-lg text-muted-foreground sm:text-xl">{article.description}</p>
         <p className="mt-6 text-muted-foreground">
-          {author}, <time dateTime={article.date}>{formatDay(article.date)}</time>.{" "}
+          {byline}, <time dateTime={article.date}>{formatDay(article.date)}</time>.{" "}
           {article.readingMinutes} min read
           {article.updated && <>. Updated {formatDay(article.updated)}</>}
         </p>

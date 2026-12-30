@@ -5,9 +5,9 @@ import { experience } from "@/content/experience";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Experience",
+  title: "Experience: 10+ years in software",
   description:
-    "Career history of Soud Al Raihan, from backend engineering to leading a remote team at Devizur.",
+    "Career history of Soud Al Raihan: Lead Software Engineer at Devizur, IT Consultant on iBAS++ at the Ministry of Finance, Bangladesh, and earlier roles.",
   path: "/experience",
 });
 

@@ -6,8 +6,9 @@ import { isEnabled, isLive } from "@/lib/content";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Articles",
-  description: "Technical articles by Soud Al Raihan on software engineering and architecture.",
+  title: "Articles on software engineering",
+  description:
+    "Technical articles by Soud Al Raihan on databases, payments, booking systems and software architecture.",
   path: "/articles",
   noindex: !isLive("articles"),
 });

@@ -10,7 +10,8 @@ import type { Certification } from "@/types/content";
 
 export const metadata = pageMetadata({
   title: "Certifications",
-  description: "Professional certifications held by Soud Al Raihan, with status and verification.",
+  description:
+    "Professional certifications of Soud Al Raihan, with the issuer, date and status of each one.",
   path: "/certifications",
   noindex: !isLive("certifications"),
 });

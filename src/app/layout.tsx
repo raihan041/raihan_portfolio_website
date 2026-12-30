@@ -5,15 +5,17 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/content/site";
-import { showDrafts, siteUrl } from "@/lib/env";
+import { isIndexable, showDrafts, siteUrl } from "@/lib/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteConfig.defaultTitle, template: siteConfig.titleTemplate },
   description: siteConfig.description,
-  authors: [{ name: siteConfig.name }],
-  robots: showDrafts ? { index: false } : undefined,
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  // Pages set their own robots value in pageMetadata, which also checks isIndexable.
+  robots: isIndexable ? undefined : { index: false },
 };
 
 export const viewport: Viewport = {

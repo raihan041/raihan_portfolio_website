@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getCoverImage } from "@/lib/images";
+import { getCoverAlt, getCoverImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/content";
 import { CoverArt } from "./cover-art";
@@ -24,10 +24,11 @@ export function ProjectCover({
       {cover ? (
         <Image
           src={cover}
-          alt={`${project.title} cover`}
+          alt={getCoverAlt(project, cover)}
           fill
           sizes={sizes}
           preload={priority}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover object-left-top"
         />
       ) : (

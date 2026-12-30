@@ -44,12 +44,15 @@ For the photograph, save a square image of at least 900 by 900 pixels as `public
      teamContext: "Built with a team of developers.",
      startDate: "2023-02",
      endDate: "2024-01",
+     updated: "2027-01-15", // when you last changed this page
      contributions: ["What you did yourself."],
    };
    ```
 
 2. Import it in `src/content/projects/index.ts` and add it to the array.
 3. Preview it with `SHOW_DRAFTS=true`, then set `visibility: "public"`.
+
+Keep `shortDescription` within 160 characters, because search results cut off longer text. Change `updated` after a real edit: the sitemap passes it to search engines.
 
 The slug becomes the address: `/projects/warehouse-tracker`. Lower `order` numbers come first. The homepage shows the first five featured projects.
 

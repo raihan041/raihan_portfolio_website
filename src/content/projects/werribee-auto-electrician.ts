@@ -6,6 +6,7 @@ export const werribee: Project = {
   shortDescription:
     "Our POS and booking system in production: a website, online shop and admin dashboard for a Melbourne workshop.",
   visibility: "public",
+  updated: "2026-12-29",
   featured: false,
   order: 22,
   category: ["E-commerce and Payments", "Booking and Reservation", "SaaS"],

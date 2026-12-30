@@ -6,6 +6,7 @@ export const gateway: Project = {
   shortDescription:
     "EWAY payments for Job Machine, an Australian job platform, over REST and SOAP.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 100,
   category: ["E-commerce and Payments"],

@@ -34,6 +34,7 @@ Before calling a change done, run format, typecheck, lint, build and the browser
 | Why something is the way it is | [docs/DECISIONS.md](docs/DECISIONS.md)       |
 | Editing content, with examples | [CONTENT_GUIDE.md](CONTENT_GUIDE.md)         |
 | Setup and deployment           | [README.md](README.md)                       |
+| Search engines and metadata    | [docs/SEO.md](docs/SEO.md)                   |
 | Original specification         | `PORTFOLIO_REQUIREMENTS.md`                  |
 
 `.claude/rules/` holds rules that load only when you work on matching files: content, UI and tests.

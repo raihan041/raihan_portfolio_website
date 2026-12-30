@@ -27,6 +27,12 @@ export function getCoverImage(project: Project): string | undefined {
   return file && `/${folder}/${file}`;
 }
 
+/** Uses the description of the same picture in the gallery, then the caption. */
+export function getCoverAlt(project: Project, cover: string): string {
+  const shot = getScreenshots(project).find(({ src }) => src === cover);
+  return shot?.alt ?? `${project.title}: ${project.coverCaption ?? "website screenshot"}`;
+}
+
 /** The thesis poster or other lead image: public/images/research/[slug]/poster.* */
 export function getPoster(slug: string): string | undefined {
   const folder = `images/research/${slug}`;

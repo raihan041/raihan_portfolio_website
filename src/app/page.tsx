@@ -9,14 +9,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { ResumeButton, SocialLinks } from "@/components/ui/profile-actions";
 import { ArrowLink, SectionHeading } from "@/components/ui/section";
 import { experience } from "@/content/experience";
-import { expertise } from "@/content/expertise";
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/site";
 import { getArticles } from "@/lib/articles";
 import { getCertifications, getFeaturedProjects, getResearch, isLive } from "@/lib/content";
 import { describePeriod } from "@/lib/dates";
-import { siteUrl } from "@/lib/env";
 import { getProfilePhoto } from "@/lib/images";
+import { profilePageSchema, websiteSchema } from "@/lib/schema";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = {
@@ -36,22 +35,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@type": "Person",
-          name: profile.name,
-          jobTitle: profile.title,
-          url: siteUrl,
-          email: `mailto:${profile.email}`,
-          address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-          alumniOf: profile.education.map((school) => ({
-            "@type": "EducationalOrganization",
-            name: school.institution,
-          })),
-          sameAs: [profile.linkedin, profile.github, profile.leetcode].filter(Boolean),
-          knowsAbout: expertise.map((area) => area.title),
-        }}
-      />
+      <JsonLd data={{ "@graph": [websiteSchema(), profilePageSchema("/")] }} />
 
       <section className="container-page grid gap-x-16 gap-y-10 pt-12 sm:pt-20 lg:grid-cols-[1fr_23rem] lg:items-center">
         <div>

@@ -6,6 +6,7 @@ export const strata: Project = {
   shortDescription:
     "Strataspot, a management system for Australian property communities, with multi-level permissions.",
   visibility: "public",
+  updated: "2026-12-29",
   featured: false,
   order: 130,
   category: ["Enterprise Software", "SaaS"],

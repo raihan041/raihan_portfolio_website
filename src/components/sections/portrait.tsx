@@ -29,6 +29,7 @@ export function Portrait({
           fill
           sizes={sizes}
           preload={priority}
+          fetchPriority={priority ? "high" : undefined}
           className="object-cover"
         />
       ) : (

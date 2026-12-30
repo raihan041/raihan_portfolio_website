@@ -5,6 +5,7 @@ export const designer: Project = {
   title: "Designer Collaboration Platform",
   shortDescription: "Connects designers with each other for assistance and recruitment.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 90,
   category: ["SaaS", "Cloud Infrastructure"],

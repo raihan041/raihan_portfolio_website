@@ -2,17 +2,25 @@ import { notFound } from "next/navigation";
 import { Gallery } from "@/components/projects/gallery";
 import { Tag } from "@/components/ui/tag";
 import { EmptyState, PageHeader } from "@/components/ui/section";
+import { profile } from "@/content/profile";
 import { getResearch, isEnabled, isLive } from "@/lib/content";
+import { siteUrl } from "@/lib/env";
 import { getPoster } from "@/lib/images";
-import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { BreadcrumbJsonLd, fitDescription, JsonLd, pageMetadata } from "@/lib/seo";
+import { author } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Thesis",
-  description:
-    "Undergraduate thesis by Soud Al Raihan at BUET on iris recognition with Hamming Distance and SVM.",
-  path: "/research",
-  noindex: !isLive("research"),
-});
+export function generateMetadata() {
+  const [entry] = getResearch();
+  return pageMetadata({
+    title: entry ? (entry.seoTitle ?? entry.title) : "Thesis",
+    description: fitDescription([
+      entry && `${entry.publicationStatus} by ${entry.authors.join(", ")}: ${entry.title}.`,
+      entry?.date && `BUET, ${entry.date}.`,
+    ]),
+    path: "/research",
+    noindex: !isLive("research"),
+  });
+}
 
 export default function ResearchPage() {
   if (!isEnabled("research")) notFound();
@@ -20,6 +28,29 @@ export default function ResearchPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: "Thesis", path: "/research" }]} />
+      {entries.map((entry) => (
+        <JsonLd
+          key={entry.slug}
+          data={{
+            "@type": entry.publicationStatus.includes("thesis") ? "Thesis" : "ScholarlyArticle",
+            "@id": `${siteUrl}/research#${entry.slug}`,
+            url: `${siteUrl}/research#${entry.slug}`,
+            name: entry.title,
+            headline: entry.title,
+            abstract: entry.abstract,
+            about: entry.area,
+            creativeWorkStatus: entry.publicationStatus,
+            dateCreated: entry.date,
+            author: entry.authors.map((name) =>
+              name === profile.name ? author : { "@type": "Person", name },
+            ),
+            sourceOrganization: entry.institution && {
+              "@type": "CollegeOrUniversity",
+              name: entry.institution,
+            },
+          }}
+        />
+      ))}
       <PageHeader title="Thesis" intro="Research from my computer science degree at BUET." />
       <div className="container-page space-y-5">
         {entries.length === 0 && (

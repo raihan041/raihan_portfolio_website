@@ -6,6 +6,7 @@ export const acs: Project = {
   shortDescription:
     "Government payments for taxes, passport fees and other charges. I delivered the mobile app end to end.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: true,
   order: 40,
   category: ["Government and FinTech", "Mobile Applications", "E-commerce and Payments"],

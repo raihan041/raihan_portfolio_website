@@ -16,11 +16,13 @@
 ## Next
 
 - [ ] Review the two article drafts and publish them.
-- [ ] Deploy to Vercel and set `NEXT_PUBLIC_SITE_URL`.
+- [ ] Soud: in Vercel, make `soudalraihan.com` the main domain and redirect `www` to it. Then set up Search Console. Steps are in [SEO.md](SEO.md).
 - [ ] Raise mobile Lighthouse performance to 95 on every page.
 
 ## Done
 
+- [x] 2026-12-30: Portfolio address added to the CV; company and project names are links.
+- [x] 2026-12-30: Search engine optimisation: metadata, structured data, sitemap, share images, tests and [SEO.md](SEO.md).
 - [x] 2026-12-30: New logo, favicon and home screen icon; softer contact page; CV without GitHub and LeetCode.
 - [x] 2026-12-30: Contact page redesigned with a message form.
 - [x] 2026-12-30: Technologies corrected for house loan, A-Challan, Funlab and Designed.org.

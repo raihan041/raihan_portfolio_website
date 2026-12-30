@@ -6,6 +6,7 @@ export const clinical: Project = {
   shortDescription:
     "Features and fixes for MedAvante's clinical-trial software on web and Windows.",
   visibility: "public",
+  updated: "2026-12-29",
   featured: false,
   order: 120,
   category: ["Enterprise Software"],

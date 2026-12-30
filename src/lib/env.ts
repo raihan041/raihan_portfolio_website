@@ -1,12 +1,13 @@
 import "server-only";
+import { siteConfig } from "@/content/site";
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
-).replace(/\/$/, "");
+/** Always the production address, so no other deployment can claim to be the original. */
+export const siteUrl = siteConfig.url;
+
+const deployment = process.env.VERCEL_ENV;
 
 /** Drafts can be previewed locally or on preview deployments, never in Vercel production. */
-export const showDrafts =
-  process.env.SHOW_DRAFTS === "true" && process.env.VERCEL_ENV !== "production";
+export const showDrafts = process.env.SHOW_DRAFTS === "true" && deployment !== "production";
+
+/** False on Vercel previews and draft builds, which must stay out of search results. */
+export const isIndexable = !showDrafts && (!deployment || deployment === "production");

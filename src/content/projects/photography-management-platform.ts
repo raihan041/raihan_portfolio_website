@@ -6,6 +6,7 @@ export const photography: Project = {
   shortDescription:
     "Takes a photography business from event booking through media review to the customer's gallery.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: true,
   order: 20,
   category: ["SaaS", "Enterprise Software"],

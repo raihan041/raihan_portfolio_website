@@ -4,8 +4,9 @@ export const ibas: Project = {
   slug: "ibas-integrated-budget-accounting",
   title: "iBAS++: Integrated Budget and Accounting System",
   shortDescription:
-    "The Government of Bangladesh's budget and accounting system. I built payroll for government employees and the armed forces, plus pension, provident fund and loan modules.",
+    "The Government of Bangladesh's budget and accounting system. I built payroll, pension, provident fund and loan modules, including for the armed forces.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: true,
   order: 30,
   category: ["Government and FinTech", "Enterprise Software"],

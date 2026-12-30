@@ -6,15 +6,15 @@ import { getProjects } from "@/lib/content";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Projects",
+  title: "Projects: .NET, React and Azure case studies",
   description:
-    "Case studies in booking, public finance, payments, SaaS and mobile, searchable by category and technology.",
+    "Software case studies by Soud Al Raihan in booking, point of sale, public finance and payments. Filter them by category or technology.",
   path: "/projects",
 });
 
 export default function ProjectsPage() {
   const projects = getProjects();
-  const items: ExplorerItem[] = projects.map((project) => ({
+  const items: ExplorerItem[] = projects.map((project, index) => ({
     slug: project.slug,
     featured: project.featured,
     categories: project.category,
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       .filter(Boolean)
       .join(" ")
       .toLowerCase(),
-    card: <ProjectCard project={project} />,
+    card: <ProjectCard project={project} priority={index === 0} />,
   }));
 
   return (
@@ -47,9 +47,9 @@ export default function ProjectsPage() {
         <Suspense
           fallback={
             <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <li key={project.slug}>
-                  <ProjectCard project={project} headingLevel="h2" />
+                  <ProjectCard project={project} headingLevel="h2" priority={index === 0} />
                 </li>
               ))}
             </ul>

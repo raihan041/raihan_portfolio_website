@@ -10,7 +10,7 @@ export const profile: Profile = {
   title: "Senior Software Engineer & Technical Lead",
   headline: "I design and build scalable software systems that solve complex business problems.",
   summary:
-    "I have 10+ years of experience building enterprise software. For more than five of them I worked for the Government of Bangladesh as an IT consultant on iBAS++, the national budget and accounting system. Today I lead a remote team at Devizur, an Australian technology company, building booking, point-of-sale and photography platforms.",
+    "I am a full-stack software engineer with 10+ years of experience building enterprise software. For more than five of them I worked for the Government of Bangladesh as an IT consultant on iBAS++, the national budget and accounting system. Today I lead a remote team at Devizur, an Australian technology company, building booking, point-of-sale and photography platforms.",
   about: [
     "I am a full-stack software engineer and technical lead based in Dhaka. Most of my career has gone into systems where the rules are complicated and mistakes are expensive: government payroll and pensions, tax payments, venue bookings and point of sale.",
     "For more than five years I worked for the Government of Bangladesh as an IT consultant at the Ministry of Finance, under a World Bank-supported programme. I built modules for iBAS++ covering payroll for government employees and the Bangladesh Army, Navy and Air Force, provident funds, pensions and loans. I also built the government house loan platform and the Automated Challan System mobile app that citizens use to pay taxes and fees.",

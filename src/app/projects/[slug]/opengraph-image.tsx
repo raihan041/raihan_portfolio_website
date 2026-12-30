@@ -1,7 +1,8 @@
+import { profile } from "@/content/profile";
 import { getProject, getProjects } from "@/lib/content";
 import { ogSize, renderOgImage } from "@/lib/og";
 
-export const alt = "Project case study";
+export const alt = `Project case study by ${profile.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 export const dynamicParams = false;

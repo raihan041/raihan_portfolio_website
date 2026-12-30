@@ -10,6 +10,7 @@ export function ProjectCard({
   wide = false,
   compact = false,
   showFeatured = true,
+  priority = false,
   headingLevel: Heading = "h3",
 }: {
   project: Project;
@@ -18,12 +19,15 @@ export function ProjectCard({
   /** Leaves out the role, technologies and link text, for the homepage. */
   compact?: boolean;
   showFeatured?: boolean;
+  /** Loads the cover first. For the first card on a page only. */
+  priority?: boolean;
   headingLevel?: "h2" | "h3";
 }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-surface transition-colors hover:border-border-strong">
       <ProjectCover
         project={project}
+        priority={priority}
         sizes={
           wide
             ? "(min-width: 1024px) 55vw, 100vw"

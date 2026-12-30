@@ -5,6 +5,7 @@ export const cpi: Project = {
   title: "CPI Payment System",
   shortDescription: "Payment platform for the cash recycler machines used in US retail shops.",
   visibility: "public",
+  updated: "2026-12-29",
   featured: false,
   order: 110,
   category: ["E-commerce and Payments", "Enterprise Software"],

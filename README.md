@@ -78,38 +78,39 @@ tests/          Browser tests
 ### Custom domain
 
 1. Add the domain under **Settings > Domains** in the Vercel project and create the DNS records it shows.
-2. Under **Settings > Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the full address, such as `https://example.com`.
-3. Redeploy. Canonical URLs, the sitemap and social images then use the new address.
+2. Make the bare domain the main one and let `www` redirect to it.
+3. Set `url` in `src/content/site.ts` to the full address and deploy. Canonical URLs, the sitemap and social images use it.
+
+[docs/SEO.md](docs/SEO.md) covers the domain settings, Google Search Console and how to keep search results up to date.
 
 ### Environment variables
 
-Both are optional. See `.env.example`.
+Optional. See `.env.example`.
 
-| Variable               | Purpose                                                    |
-| ---------------------- | ---------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public address. Falls back to the Vercel production domain |
-| `SHOW_DRAFTS`          | `true` shows drafts. Ignored in Vercel production          |
+| Variable      | Purpose                                           |
+| ------------- | ------------------------------------------------- |
+| `SHOW_DRAFTS` | `true` shows drafts. Ignored in Vercel production |
 
 ## Update content
 
-| To change                                        | Edit                                                                           |
-| ------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Name, headline, summary, email, links, education | `src/content/profile.ts`                                                       |
-| Profile photograph                               | Save it as `public/images/profile/profile.jpg` (also `.png`, `.webp`, `.avif`) |
-| Resume                                           | Edit `reference/resume.html`, then run `npm run resume`                        |
-| Projects, summaries and contributions            | One file per project in `src/content/projects/`, listed in its `index.ts`      |
-| Screenshots                                      | Copy files into `public/images/projects/[project-slug]/`                       |
-| Architecture diagrams                            | One file per design in `src/content/architecture/`, listed in its `index.ts`   |
-| Employment history                               | `src/content/experience.ts`                                                    |
-| Expertise and leadership                         | `src/content/expertise.ts`                                                     |
-| Certifications                                   | `src/content/certifications.ts`                                                |
-| Articles                                         | `.mdx` files in `src/content/articles/`                                        |
-| Research                                         | `src/content/research/`                                                        |
-| Navigation                                       | `src/content/navigation.ts`                                                    |
-| Booking simulation                               | `src/content/booking-demo.ts`                                                  |
-| Technical skills                                 | `src/content/skills.ts`                                                        |
-| Thesis poster                                    | Save it as `public/images/research/iris-recognition/poster.jpg`                |
-| SEO defaults, starting theme, sections on or off | `src/content/site.ts`                                                          |
+| To change                                                      | Edit                                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Name, headline, summary, email, links, education               | `src/content/profile.ts`                                                       |
+| Profile photograph                                             | Save it as `public/images/profile/profile.jpg` (also `.png`, `.webp`, `.avif`) |
+| Resume                                                         | Edit `reference/resume.html`, then run `npm run resume`                        |
+| Projects, summaries and contributions                          | One file per project in `src/content/projects/`, listed in its `index.ts`      |
+| Screenshots                                                    | Copy files into `public/images/projects/[project-slug]/`                       |
+| Architecture diagrams                                          | One file per design in `src/content/architecture/`, listed in its `index.ts`   |
+| Employment history                                             | `src/content/experience.ts`                                                    |
+| Expertise and leadership                                       | `src/content/expertise.ts`                                                     |
+| Certifications                                                 | `src/content/certifications.ts`                                                |
+| Articles                                                       | `.mdx` files in `src/content/articles/`                                        |
+| Research                                                       | `src/content/research/`                                                        |
+| Navigation                                                     | `src/content/navigation.ts`                                                    |
+| Booking simulation                                             | `src/content/booking-demo.ts`                                                  |
+| Technical skills                                               | `src/content/skills.ts`                                                        |
+| Thesis poster                                                  | Save it as `public/images/research/iris-recognition/poster.jpg`                |
+| Site address, SEO defaults, starting theme, sections on or off | `src/content/site.ts`                                                          |
 
 Restart the build after adding images. The site finds them at build time.
 

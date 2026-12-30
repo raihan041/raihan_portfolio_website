@@ -6,6 +6,7 @@ export const funlab: Project = {
   shortDescription:
     "Availability and reservation rules for an Australian entertainment venue booking platform.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: true,
   order: 50,
   category: ["Booking and Reservation", "Enterprise Software"],

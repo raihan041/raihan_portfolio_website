@@ -8,9 +8,9 @@ import { resolveProjects } from "@/lib/content";
 import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Skills",
+  title: "Skills: .NET, React, Next.js, PostgreSQL, Azure",
   description:
-    "Backend, database, architecture, cloud, security and leadership skills, each linked to projects where they were used.",
+    "Technical skills of Soud Al Raihan in back end, front end, databases, cloud, security and team leadership, linked to projects that used them.",
   path: "/expertise",
 });
 

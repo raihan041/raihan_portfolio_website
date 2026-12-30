@@ -7,7 +7,9 @@ import type { ResearchEntry } from "@/types/content";
 export const irisRecognition: ResearchEntry = {
   slug: "iris-recognition",
   title: "Iris recognition using Hamming Distance and Support Vector Machine",
+  seoTitle: "Iris recognition thesis, BUET",
   visibility: "public",
+  updated: "2026-12-29",
   area: "Biometrics and pattern recognition",
   publicationStatus: "Undergraduate thesis",
   authors: ["Soud Al Raihan"],

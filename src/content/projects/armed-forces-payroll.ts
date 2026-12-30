@@ -6,6 +6,7 @@ export const armedForces: Project = {
   shortDescription:
     "Payroll for the Bangladesh Army, Navy and Air Force, and their provident fund (DSPF), within iBAS++.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 55,
   category: ["Government and FinTech", "Enterprise Software"],

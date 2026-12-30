@@ -2,8 +2,13 @@
 
 Newest first.
 
+- **2026-12-30: The CV shows no company or project addresses.** The names are links instead, at Soud's request. Only LinkedIn and this site are written out.
+- **2026-12-30: The site address is `url` in `src/content/site.ts`, not an environment variable.** A missing variable had made the live site name its vercel.app address as the original.
+- **2026-12-30: No `www` redirect in code.** Vercel handles it. A second rule in the other direction would loop.
+- **2026-12-30: Previews use `noindex`, not a robots.txt block.** A blocked crawler never sees `noindex`.
+- **2026-12-30: The Java course certificate is not in the structured data.** Add it once the certificate file has been checked. Projects are marked up as articles, so they do not imply ownership of the software.
 - **2026-12-30: New logo.** An S made from two code chevrons, drawn for this site. The shape is in `src/lib/logo.ts`; `icon.svg`, `apple-icon.png` and `favicon.ico` in `src/app/` are copies, so change them together.
-- **2026-12-30: The contact panel uses a soft neutral background.** Soud found solid blue too strong but liked the layout. The CV lists LinkedIn only, without GitHub or LeetCode, also at Soud's request.
+- **2026-12-30: The contact panel uses a soft neutral background.** Soud found solid blue too strong but liked the layout. The CV lists LinkedIn and this site, without GitHub or LeetCode, also at Soud's request.
 - **2026-12-30: `reference/` is in the public repository.** Soud approved this, including the phone number in the CV files. The phone number still stays off the web pages.
 - **2026-12-30: The search button is hidden for now.** Soud asked for this. Set `search: true` in `src/content/site.ts` to bring it back; its browser test is skipped until then.
 - **2026-12-30: The contact form opens an email draft.** The site has no server, so the form builds a `mailto:` link and stores nothing.

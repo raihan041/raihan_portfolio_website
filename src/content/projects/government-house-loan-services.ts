@@ -5,6 +5,7 @@ export const houseLoan: Project = {
   title: "Government House Loan Services",
   shortDescription: "A government platform for house loans.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 80,
   category: ["Government and FinTech"],

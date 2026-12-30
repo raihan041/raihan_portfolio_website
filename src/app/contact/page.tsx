@@ -10,7 +10,8 @@ import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Soud Al Raihan by email, LinkedIn or GitHub, or download a resume.",
+  description:
+    "Contact Soud Al Raihan about a software engineering role, a project or an architecture question, by email, LinkedIn or GitHub. Based in Dhaka, UTC+6.",
   path: "/contact",
 });
 

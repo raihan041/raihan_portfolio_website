@@ -1,15 +1,11 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { AnimatePresence, LazyMotion, MotionConfig } from "motion/react";
-import * as m from "motion/react-m";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
-
-const loadMotion = () => import("@/lib/motion-features").then((module) => module.default);
 
 export interface ExplorerItem {
   slug: string;
@@ -137,31 +133,27 @@ export function ProjectExplorer({ items }: { items: ExplorerItem[] }) {
         )}
       </div>
 
-      <LazyMotion features={loadMotion} strict>
-        <MotionConfig reducedMotion="user">
-          {results.length === 0 ? (
-            <div className="mt-4">
-              <EmptyState
-                title="No projects match"
-                action={
-                  <Button variant="outline" onClick={clear}>
-                    Show all projects
-                  </Button>
-                }
-              >
-                Try a broader search or remove a filter.
-              </EmptyState>
-            </div>
-          ) : filtered ? (
-            <Grid title="Results" hiddenTitle items={results} />
-          ) : (
-            <>
-              <Grid title="Featured projects" items={results.filter((item) => item.featured)} />
-              <Grid title="More projects" items={results.filter((item) => !item.featured)} />
-            </>
-          )}
-        </MotionConfig>
-      </LazyMotion>
+      {results.length === 0 ? (
+        <div className="mt-4">
+          <EmptyState
+            title="No projects match"
+            action={
+              <Button variant="outline" onClick={clear}>
+                Show all projects
+              </Button>
+            }
+          >
+            Try a broader search or remove a filter.
+          </EmptyState>
+        </div>
+      ) : filtered ? (
+        <Grid title="Results" hiddenTitle items={results} />
+      ) : (
+        <>
+          <Grid title="Featured projects" items={results.filter((item) => item.featured)} />
+          <Grid title="More projects" items={results.filter((item) => !item.featured)} />
+        </>
+      )}
     </div>
   );
 }
@@ -180,18 +172,12 @@ function Grid({
     <section aria-label={title} className="mt-4 mb-14">
       <h2 className={hiddenTitle ? "sr-only" : "mb-5 text-heading font-semibold"}>{title}</h2>
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <AnimatePresence initial={false} mode="popLayout">
-          {items.map((item) => (
-            <m.li
-              key={item.slug}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.18 }}
-            >
-              {item.card}
-            </m.li>
-          ))}
-        </AnimatePresence>
+        {items.map((item) => (
+          // Only filtered results fade in, so the first view is never delayed.
+          <li key={item.slug} className={hiddenTitle ? "animate-fade-in" : undefined}>
+            {item.card}
+          </li>
+        ))}
       </ul>
     </section>
   );

@@ -1,19 +1,27 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchitectureDiagram, BasisTag } from "@/components/architecture/architecture-diagram";
 import { Gallery } from "@/components/projects/gallery";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectCover } from "@/components/projects/project-cover";
-import { BookingDemo } from "@/components/sections/booking-demo";
 import { buttonVariants } from "@/components/ui/button";
 import { TagList } from "@/components/ui/tag";
 import { bookingDemo } from "@/content/booking-demo";
+import { profile } from "@/content/profile";
 import { getDesign, getProject, getProjects, isEnabled, resolveProjects } from "@/lib/content";
 import { describePeriod } from "@/lib/dates";
-import { getScreenshots } from "@/lib/images";
-import { BreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/env";
+import { getCoverImage, getScreenshots } from "@/lib/images";
+import { author } from "@/lib/schema";
+import { BreadcrumbJsonLd, fitDescription, JsonLd, pageMetadata } from "@/lib/seo";
 import type { Project } from "@/types/content";
+
+/** In its own file, so other case studies do not load it. */
+const BookingDemo = dynamic(() =>
+  import("@/components/sections/booking-demo").then((module) => module.BookingDemo),
+);
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getProjects().map(({ slug }) => ({ slug }));
@@ -23,8 +31,15 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   if (!project) return {};
   return pageMetadata({
     title: project.title,
-    description: project.shortDescription,
+    description: fitDescription([
+      project.shortDescription,
+      `A case study by ${profile.name}.`,
+      project.technologies.length > 0
+        ? `Built with ${project.technologies.slice(0, 4).join(", ")}.`
+        : undefined,
+    ]),
     path: `/projects/${project.slug}`,
+    article: { modifiedTime: project.updated, authors: [siteUrl], tags: project.technologies },
     ownImage: true,
   });
 }
@@ -220,6 +235,22 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           { name: "Projects", path: "/projects" },
           { name: project.title, path: `/projects/${project.slug}` },
         ]}
+      />
+      <JsonLd
+        data={{
+          "@type": "Article",
+          headline: project.title,
+          description: project.shortDescription,
+          url: `${siteUrl}/projects/${project.slug}`,
+          mainEntityOfPage: `${siteUrl}/projects/${project.slug}`,
+          image: `${siteUrl}${getCoverImage(project) ?? `/projects/${project.slug}/opengraph-image`}`,
+          dateModified: project.updated,
+          articleSection: project.category,
+          keywords: project.technologies.join(", ") || undefined,
+          inLanguage: "en",
+          author,
+          publisher: author,
+        }}
       />
       <header className="container-page pt-8 sm:pt-12">
         <Link

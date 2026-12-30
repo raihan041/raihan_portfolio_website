@@ -5,6 +5,7 @@ export const payroll: Project = {
   title: "Government Payroll Management",
   shortDescription: "Salary calculation and disbursement for government employees within iBAS++.",
   visibility: "public",
+  updated: "2026-12-30",
   featured: false,
   order: 60,
   category: ["Government and FinTech", "Enterprise Software"],

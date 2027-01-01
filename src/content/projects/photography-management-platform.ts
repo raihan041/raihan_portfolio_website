@@ -6,7 +6,7 @@ export const photography: Project = {
   shortDescription:
     "Takes a photography business from event booking through media review to the customer's gallery.",
   visibility: "public",
-  updated: "2026-12-30",
+  updated: "2027-01-01",
   featured: true,
   order: 20,
   category: ["SaaS", "Enterprise Software"],
@@ -58,7 +58,62 @@ export const photography: Project = {
         "Media work runs in background jobs, frequently read data is cached, and files are kept in secure cloud storage.",
     },
   ],
-  coverCaption: "An abstract drawing, not a screen from the system.",
+  coverImage: "/images/projects/photography-management-platform/01-sign-in.jpg",
+  coverCaption: "The sign-in page for studio teams.",
+  screenshots: [
+    {
+      src: "01-sign-in.jpg",
+      alt: "Sign-in page with the heading Everything your studio runs on, in one workspace",
+      caption: "Sign-in page for studio teams.",
+    },
+    {
+      src: "02-studio-packages.jpg",
+      alt: "Dark studio website listing one photography package with its price and contents",
+      caption: "A studio's own website, where customers choose a package. Test data.",
+    },
+    {
+      src: "03-payment.jpg",
+      alt: "Payment page with event details, package contents and a card form",
+      caption: "Customer portal: paying for a booking. Test data.",
+    },
+    {
+      src: "04-website-overview.jpg",
+      alt: "Website overview with page counts, editing tools and search readiness",
+      caption: "Website tools for each studio. The address is hidden.",
+    },
+    {
+      src: "05-package-items.jpg",
+      alt: "Table of package items such as photographers, editors, edited photos and videos",
+      caption: "Items a studio can include in its packages. Test data.",
+    },
+    {
+      src: "06-platform-overview.jpg",
+      alt: "Platform dashboard with tenant and user counts, monthly charts and subscriptions",
+      caption: "Platform dashboard covering every studio. Test data.",
+    },
+    {
+      src: "07-plans.jpg",
+      alt: "Table of three subscription plans with price, staff, page and storage limits",
+      caption: "Subscription plans and their limits. Test data.",
+    },
+    {
+      src: "08-audit-log.jpg",
+      alt: "Audit log listing the time, user, action and tenant, with email addresses hidden",
+      caption: "Audit log of changes and requests. Email addresses are hidden.",
+    },
+    {
+      src: "09-oauth-clients.jpg",
+      alt: "List of two OAuth clients with identifiers and IP settings hidden",
+      caption: "Applications allowed to sign in to the platform. Identifiers are hidden.",
+    },
+    {
+      src: "10-landing-page.jpg",
+      alt: "Full marketing home page with sample galleries, features and testimonials",
+      caption: "The product's home page, top to bottom.",
+      // Tall capture: show it whole instead of cropping it.
+      device: "mobile",
+    },
+  ],
   links: [
     {
       label: "Devizur website",

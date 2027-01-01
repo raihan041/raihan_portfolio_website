@@ -28,15 +28,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -45,6 +37,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 import type { ArchitectureDesign, DiagramNode, NodeKind } from "@/types/content";
 
@@ -141,17 +134,6 @@ function RefitOnResize() {
     return () => observer.disconnect();
   }, [fitView]);
   return <span ref={marker} hidden />;
-}
-
-function useMediaQuery(query: string) {
-  return useSyncExternalStore(
-    (notify) => {
-      const media = window.matchMedia(query);
-      media.addEventListener("change", notify);
-      return () => media.removeEventListener("change", notify);
-    },
-    () => window.matchMedia(query).matches,
-  );
 }
 
 function Controls({ onExpand }: { onExpand?: () => void }) {

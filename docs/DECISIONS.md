@@ -2,6 +2,8 @@
 
 Newest first.
 
+- **2027-01-01: Screenshots are a carousel, not a grid.** Soud asked for one framed image with back and next buttons. It applies to every project. It advances every five seconds, also at Soud's request. Keep the pause button and the reduced-motion start: accessibility rules require a way to stop it.
+- **2027-01-01: Photography platform screenshots are edited copies.** Soud supplied them. Email addresses, a localhost address, OAuth client IDs and IP settings are masked, and developer badges are cropped or painted out. Do not replace them with the originals.
 - **2026-12-30: The CV has no certifications section.** Soud asked for this. Certifications stay on the website.
 - **2026-12-30: The CV shows no company or project addresses.** Employer names are links instead, and projects have no links, at Soud's request. Only LinkedIn and this site are written out.
 - **2026-12-30: The site address is `url` in `src/content/site.ts`, not an environment variable.** A missing variable had made the live site name its vercel.app address as the original.

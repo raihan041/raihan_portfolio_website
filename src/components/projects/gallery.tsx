@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,61 +11,170 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 import type { Screenshot } from "@/types/content";
 
-/** A swipeable strip on phones, a grid from tablets up, and one fullscreen viewer. */
+const slideDuration = 5000;
+
+/**
+ * One framed image at a time, with arrows or a swipe to move, and a fullscreen viewer.
+ * It advances by itself until paused. Visitors who prefer reduced motion start paused.
+ */
 export function Gallery({ shots, title }: { shots: Screenshot[]; title: string }) {
   const [index, setIndex] = useState<number | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const opener = useRef<HTMLButtonElement | null>(null);
+  const [slide, setSlide] = useState(0);
+  const strip = useRef<HTMLUListElement | null>(null);
+  const settle = useRef<number | undefined>(undefined);
 
-  const move = (step: number) =>
-    setIndex((value) => (value === null ? null : (value + step + shots.length) % shots.length));
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  /** The visitor's own choice, once they have used the pause button. */
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const [held, setHeld] = useState(false);
+  const [inView, setInView] = useState(false);
+  const playing = choice === null ? !reducedMotion : choice === "play";
+  const advancing = playing && !held && inView && index === null && shots.length > 1;
+
+  useEffect(() => {
+    const element = strip.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry?.isIntersecting ?? false),
+      { threshold: 0.25 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!advancing) return;
+    const timer = window.setTimeout(() => {
+      const next = (slide + 1) % shots.length;
+      setSlide(next);
+      strip.current?.scrollTo({ left: next * strip.current.clientWidth });
+    }, slideDuration);
+    return () => window.clearTimeout(timer);
+  }, [advancing, slide, shots.length]);
+
+  const show = (step: number) => {
+    const next = (slide + step + shots.length) % shots.length;
+    setSlide(next);
+    strip.current?.scrollTo({ left: next * strip.current.clientWidth });
+    return next;
+  };
+  /** Moves the viewer and keeps the frame behind it on the same image. */
+  const move = (step: number) => setIndex(show(step));
 
   const current = index === null ? undefined : shots[index];
   const many = shots.length > 1;
 
   return (
     <>
-      <ul
+      <div
+        role="group"
         aria-label={`${title} screenshots`}
-        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:p-0"
+        className="overflow-hidden rounded-xl border bg-surface-2"
       >
-        {shots.map((shot, position) => (
-          <li
-            key={shot.src}
-            className={cn("shrink-0 snap-center md:w-auto", many ? "w-[85%]" : "w-full")}
-          >
-            <figure>
+        <ul
+          ref={strip}
+          className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto motion-safe:scroll-smooth"
+          // Hold still while someone is looking closely at an image.
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={(event) => event.target.matches(":focus-visible") && setHeld(true)}
+          onBlur={() => setHeld(false)}
+          onScroll={(event) => {
+            // Wait until the movement stops, so the counter does not run through every image.
+            const { currentTarget: list } = event;
+            window.clearTimeout(settle.current);
+            settle.current = window.setTimeout(
+              () => setSlide(Math.round(list.scrollLeft / list.clientWidth)),
+              120,
+            );
+          }}
+        >
+          {shots.map((shot, position) => (
+            <li key={shot.src} className="w-full shrink-0 snap-center snap-always">
               <button
                 type="button"
                 aria-label={`View fullscreen: ${shot.alt}`}
-                onClick={(event) => {
-                  opener.current = event.currentTarget;
+                // Only the visible image is a tab stop. The arrows reach the others.
+                tabIndex={position === slide ? 0 : -1}
+                onClick={() => {
+                  setSlide(position);
                   setIndex(position);
                 }}
-                className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl border bg-surface-2"
+                className="relative block aspect-[16/10] w-full cursor-zoom-in -outline-offset-4"
               >
                 <Image
                   src={shot.src}
                   alt={shot.alt}
                   fill
-                  sizes="(min-width: 1280px) 32rem, (min-width: 768px) 45vw, 85vw"
-                  className={
-                    shot.device === "mobile" ? "object-contain p-3" : "object-cover object-left-top"
-                  }
+                  sizes="(min-width: 1280px) 56rem, (min-width: 768px) 70vw, 100vw"
+                  className={cn("object-contain", shot.device === "mobile" && "p-3")}
                 />
               </button>
-              {shot.caption && (
-                <figcaption className="mt-2.5 text-sm text-muted-foreground">
-                  {shot.caption}
-                </figcaption>
+            </li>
+          ))}
+        </ul>
+        {(many || shots[0]?.caption) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-background p-3 sm:flex-nowrap">
+            {many && (
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Previous screenshot"
+                onClick={() => show(-1)}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </Button>
+            )}
+            <div
+              aria-live={playing ? "off" : "polite"}
+              className="order-first w-full min-w-0 text-center text-sm sm:order-none sm:w-auto sm:flex-1"
+            >
+              {/* Captions share one cell, so the page below does not move when they change. */}
+              <div className="grid items-center">
+                {shots.map((shot, position) => (
+                  <p
+                    key={shot.src}
+                    className={cn("[grid-area:1/1]", position !== slide && "invisible")}
+                  >
+                    {shot.caption}
+                  </p>
+                ))}
+              </div>
+              {many && (
+                <p className="text-muted-foreground tabular-nums">
+                  <span className="sr-only">Image </span>
+                  {slide + 1} of {shots.length}
+                </p>
               )}
-            </figure>
-          </li>
-        ))}
-      </ul>
+            </div>
+            {many && (
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                onClick={() => setChoice(playing ? "pause" : "play")}
+              >
+                {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+              </Button>
+            )}
+            {many && (
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label="Next screenshot"
+                onClick={() => show(1)}
+              >
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
 
       <Dialog open={current !== undefined} onOpenChange={(open) => !open && setIndex(null)}>
         {current && index !== null && (
@@ -73,7 +182,9 @@ export function Gallery({ shots, title }: { shots: Screenshot[]; title: string }
             className="inset-0 flex flex-col bg-background"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
-              opener.current?.focus();
+              strip.current?.children[slide]
+                ?.querySelector("button")
+                ?.focus({ preventScroll: true });
             }}
             onKeyDown={(event) => {
               if (event.key === "ArrowRight") move(1);

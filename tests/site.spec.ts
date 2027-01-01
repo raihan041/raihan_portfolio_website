@@ -313,3 +313,59 @@ test("diagram refits when the window changes size", async ({ page }) => {
       .toBe(true);
   }
 });
+
+test("screenshot carousel: arrows, wrap-around and fullscreen", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1200 });
+  await page.goto("/projects/photography-management-platform");
+  const carousel = page.getByRole("group", { name: /screenshots$/ });
+  const slides = carousel.getByRole("listitem");
+  const total = await slides.count();
+  const next = carousel.getByRole("button", { name: "Next screenshot" });
+  await carousel.getByRole("button", { name: "Pause slideshow" }).click();
+
+  await next.click();
+  await next.click();
+  await expect(carousel.getByText(`3 of ${total}`)).toBeVisible();
+  await expect(slides.nth(2)).toBeInViewport({ ratio: 0.9 });
+  for (let step = 0; step < 3; step++) {
+    await carousel.getByRole("button", { name: "Previous screenshot" }).click();
+  }
+  await expect(carousel.getByText(`${total} of ${total}`)).toBeVisible();
+  await expect(slides.last()).toBeInViewport({ ratio: 0.9 });
+
+  await slides.last().getByRole("button").click();
+  const viewer = page.getByRole("dialog");
+  await viewer.getByRole("button", { name: "Next image" }).click();
+  await expect(viewer.getByText(`1 of ${total}`)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(slides.first().getByRole("button")).toBeFocused();
+  await expect(slides.first()).toBeInViewport({ ratio: 0.9 });
+});
+
+test("screenshot carousel advances until paused", async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1280, height: 1200 });
+  await page.goto("/projects/photography-management-platform");
+  const carousel = page.getByRole("group", { name: /screenshots$/ });
+  const counter = (position: number) => carousel.getByText(new RegExp(`${position} of \\d+`));
+  await carousel.scrollIntoViewIfNeeded();
+
+  await expect(async () => {
+    await page.clock.runFor(1000);
+    await expect(counter(2)).toBeVisible({ timeout: 100 });
+  }).toPass();
+
+  await carousel.getByRole("button", { name: "Pause slideshow" }).click();
+  await page.clock.runFor(20_000);
+  await expect(counter(2)).toBeVisible();
+
+  await carousel.getByRole("button", { name: "Play slideshow" }).click();
+  await page.clock.runFor(6000);
+  await expect(counter(3)).toBeVisible();
+});
+
+test("screenshot carousel starts paused with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/photography-management-platform");
+  await expect(page.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+});

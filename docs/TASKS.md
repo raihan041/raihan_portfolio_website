@@ -4,7 +4,8 @@
 
 - [ ] Thesis poster. Save as `public/images/research/iris-recognition/poster.jpg`.
 - [ ] Thesis specifics: dataset, method, results, supervisor, co-authors.
-- [ ] POS and photography platform screenshots, if Devizur allows it.
+- [ ] POS platform screenshots, if Devizur allows it.
+- [ ] Full-size capture of the photography platform's home page. The current one is only 309 pixels wide.
 - [ ] Technologies used on CPI, MedAvante and Strataspot, the A-Challan mobile app, and the iBAS++ database. Confirm the iBAS++ and POS lists, and Angular on A-Challan.
 - [ ] Dates for Astha IT, Relisource and Designed.org, and the start date for iBAS++.
 - [ ] Confirm that client websites may be shown as project images.
@@ -22,6 +23,8 @@
 
 ## Done
 
+- [x] 2027-01-01: Screenshots shown in a carousel that advances by itself, with back, next and pause buttons.
+- [x] 2027-01-01: Photography platform screenshots, with emails, the local address and OAuth details hidden.
 - [x] 2026-12-30: Ostad certificate added to the site; certifications removed from the CV.
 - [x] 2026-12-30: Portfolio address added to the CV; employer names are links, projects have none.
 - [x] 2026-12-30: Search engine optimisation: metadata, structured data, sitemap, share images, tests and [SEO.md](SEO.md).
